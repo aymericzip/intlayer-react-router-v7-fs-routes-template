@@ -1,64 +1,43 @@
-# Intlayer showcase · React Router v7 (file-system routes)
+# React Router v7 (file-system routes) + Intlayer template
 
-Every Intlayer feature in one React Router v7 page (framework mode, one card
-per feature, 19 locales), with `react-intlayer` and `vite-intlayer`. Same app as
-`examples/react-router-app`: only the routing differs, with
-`@react-router/fs-routes`. Guide:
-[Intlayer with React Router v7](https://intlayer.org/doc/environment/vite-and-react/react-router-v7).
+A React Router v7 app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-## Stack
+[Live demo](https://react-router-v7-fs-routes.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/vite-and-react/react-router-v7-fs-routes) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
 
-- React Router 7.18 (framework mode, `@react-router/dev`,
-  `@react-router/fs-routes`), React 19.3
-- Production server: Express 5.3, `@react-router/express`, `compression`
-- Vite 8, Tailwind CSS 4, Shiki 4, Node >= 22.18
-- Intlayer: `react-intlayer`, `vite-intlayer`, `@intlayer/db` and
-  `@intlayer/analytics`
-
-## Commands
+## Get started
 
 ```sh
-bun run dev             # react-router dev on http://localhost:5173
-bun run build           # react-router build (19 pre-rendered pages, sitemap, robots), then typecheck
-bun run start           # NODE_ENV=production node server.ts on http://localhost:4173 (PORT)
-bun run start:live      # the same server behind `intlayer live` on http://localhost:3001
-bun run start:editor    # dev server with the visual editor (http://localhost:8000)
-bun run typecheck       # react-router typegen, then bun check
-bun run intlayer:build  # intlayer build
-bun run db:push         # push the Intlayer Database tables
-bun run db:seed         # create the demo blog posts
+git clone https://github.com/aymericzip/intlayer-react-router-v7-fs-routes-template.git my-app
+cd my-app
+npm install
+npm run dev
 ```
 
-## Environment
+Open <http://localhost:5173>.
 
-| Variable                                       | Used for                                                                                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL`                                | Public origin, read at build time: canonical, `hreflang`, Open Graph, `sitemap.xml`, `robots.txt`. Default `http://localhost:4173` |
-| `PORT`                                         | Port of `server.ts`. Default `4173`                                                                                                |
-| `INTLAYER_CLIENT_ID`, `INTLAYER_CLIENT_SECRET` | Project access key: visual editor, Live Content, analytics, database. Each card explains what to do without it                     |
-| `OPENAI_API_KEY`                               | `ai` block of `intlayer.config.ts` (AI commands of the CLI)                                                                        |
+## Make it yours
 
-## How it is built
+| To                       | Do this                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Change a text            | Edit [`app/components/showcase.content.ts`](./app/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                   |
+| Translate missing texts  | `npx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                             |
+| Edit texts in the page   | `npm run start:editor`, then open <http://localhost:8000>                                                        |
 
-| Concern            | Where                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Routes             | `app/routes.ts`: `flatRoutes({ ignoredRouteFiles: ['**/*.content.*'] })`                                      |
-| Locale routes      | `app/routes/($locale)._index.tsx`; `app/utils/getRouteLocale.ts` answers 404 to a non-locale, 301 `/en` → `/` |
-| Page               | `app/pages/ShowcasePage.tsx` and one folder per card in `app/features/`                                       |
-| Localized `<head>` | `meta` export with `app/utils/getPageMeta.ts`: title, canonical, `hreflang` (`tagName: 'link'`), Open Graph   |
-| `lang` and `dir`   | `Layout` of `app/root.tsx`, from the URL, with `IntlayerProvider` and `MarkdownProvider`                      |
-| Pre-rendering      | `prerender` in `react-router.config.ts`: the 19 locale URLs, `/sitemap.xml`, `/robots.txt`; `ssr: true`       |
-| Sitemap and robots | `app/routes/sitemap[.]xml.ts` and `robots[.]txt.ts` (`[.]` keeps the dot in the URL)                          |
-| 404 page           | Splat route `app/routes/$.tsx` throws 404; the root `ErrorBoundary` renders it in the URL's locale            |
-| Server rendering   | `($locale).server-content.tsx`, rendered on request: its loader reads the `Accept-Language` header            |
-| Compat adapters    | `app/features/compat/`, loaded with `lazy()`; the build detects the installed adapters                        |
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
 
-Pitfalls:
+## Why Intlayer
 
-- Route types come from `./+types/<route file>`, such as
-  `./+types/($locale)._index`.
-- `links` knows neither the locale nor the loader data: canonical and
-  `hreflang` links go through `meta`.
-- Build with Node. Serve with `server.ts`: `react-router-serve` redirects
-  `/fr` to `/fr/`, the folder of the pre-rendered page.
-- No Intlayer proxy in production: `/` does no locale detection.
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
+- Teammates can edit texts directly in the page with the free visual editor.
+
+[Read more about Intlayer](https://intlayer.org/doc/why)
+
+## Going further
+
+- [Step-by-step guide](https://intlayer.org/doc/environment/vite-and-react/react-router-v7-fs-routes)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
