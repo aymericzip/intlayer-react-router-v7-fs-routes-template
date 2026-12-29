@@ -16,12 +16,12 @@
     "db:seed": "bun db/seed.ts"
   },
   "dependencies": {
-    "@intlayer/analytics": "canary",
-    "@intlayer/db": "canary",
-    "@intlayer/lingui": "canary",
-    "@intlayer/react-i18next": "canary",
-    "@intlayer/react-intl": "canary",
-    "@intlayer/use-intl": "canary",
+    "@intlayer/analytics": "latest",
+    "@intlayer/db": "latest",
+    "@intlayer/lingui": "latest",
+    "@intlayer/react-i18next": "latest",
+    "@intlayer/react-intl": "latest",
+    "@intlayer/use-intl": "latest",
     "@lingui/core": "6.13.0",
     "@lingui/react": "6.13.0",
     "@react-router/express": "7.18.8",
@@ -29,20 +29,20 @@
     "compression": "1.8.2",
     "express": "5.3.0",
     "i18next": "27.2.16",
-    "intlayer": "canary",
+    "intlayer": "latest",
     "isbot": "5.2.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "18.0.4",
     "react-intl": "13.0.0",
-    "react-intlayer": "canary",
+    "react-intlayer": "latest",
     "react-router": "7.18.8",
     "shiki": "4.8.2",
     "use-intl": "4.16.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "canary",
+    "@intlayer/ai": "latest",
     "@react-router/dev": "7.18.8",
     "@react-router/fs-routes": "7.18.8",
     "@tailwindcss/vite": "4.3.5",
@@ -51,11 +51,11 @@
     "@types/node": "20",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "intlayer-editor": "canary",
+    "intlayer-editor": "latest",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.5",
-    "vite-intlayer": "canary"
+    "vite-intlayer": "latest"
   },
   "engines": {
     "node": ">=22.18"
