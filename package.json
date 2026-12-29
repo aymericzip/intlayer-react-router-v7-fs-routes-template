@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "react-router build && npm run typecheck",
+    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy build/client --path /server-content -- node server.ts",
     "dev": "react-router dev",
     "intlayer:build": "intlayer build",
     "start": "NODE_ENV=production node server.ts",

@@ -15,3 +15,6 @@ bun.lock
 .env
 .env.*
 !.env.example
+
+# Static export, see scripts/exportStaticSite.mjs
+dist-static
